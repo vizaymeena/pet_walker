@@ -1,0 +1,344 @@
+/* =========================
+GLOBAL LAYOUT
+========================= */
+
+body{
+  overflow-x:hidden;
+}
+
+.dashboardLayout{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+  background:#f5f7fa;
+  font-family:system-ui;
+}
+
+.dashboardMain{
+  padding:28px;
+}
+
+.dashboardGrid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:24px;
+}
+
+.leftColumn,
+.rightColumn{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar{
+  background:white;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:4px 0 12px rgba(0,0,0,.05);
+  width:240px;
+}
+
+.sidebar div p{
+  font-size:10px;
+  text-align:start;
+  padding-left:10px;
+  text-transform:uppercase;
+}
+
+.logoText{
+  font-size:22px;
+  font-weight:700;
+}
+
+.navLinks{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.navLinks .link{
+  background:none;
+  text-decoration:none;
+  border:none;
+  text-align:left;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.navLinks .link:hover{
+  background:#eef3f1;
+}
+
+.newServiceBtn{
+  background:#27c46b;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.mobileMenuToggle{
+  display:none;
+  position:fixed;
+  top:18px;
+  left:18px;
+ 
+  z-index:1200;
+  cursor:pointer;
+}
+
+.sidebarOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  z-index:1000;
+}
+
+/* =========================
+HEADER
+========================= */
+
+.headerWrapper{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.headerInfo h2{
+  font-size:24px;
+}
+
+.headerInfo p{
+  font-size:12px;
+  color:#27c46b94;
+}
+
+.headerActions{
+  display:flex;
+  gap:14px;
+}
+
+.iconButton{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:30px;
+  height:30px;
+  border:1px solid gray;
+  padding:5px;
+  border-radius:50%;
+}
+
+/* =========================
+CARDS
+========================= */
+
+.cardContainer,
+.profileCard,
+.subscriptionCard{
+  background:white;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 10px 22px rgba(0,0,0,.06);
+}
+
+/* =========================
+PROFILE
+========================= */
+
+.profileHeader{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.profileAvatar{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.profileMeta{
+  flex:1;
+}
+
+.editProfileButton{
+  background:#e8f5ee;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.statsRow{
+  display:flex;
+  gap:14px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+/* =========================
+SERVICES
+========================= */
+
+.serviceCardContainer{
+  display:flex;
+  flex-direction:column;
+}
+
+.serviceCardContainer h3{
+  padding-left:12px;
+  padding-top:12px;
+}
+
+.serviceBox{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.serviceBox .serviceItem span{
+  color:gray;
+  letter-spacing:1.2px;
+}
+
+/* =========================
+SUBSCRIPTION
+========================= */
+
+.subscriptionCard{
+  background:linear-gradient(140deg,#0c1f12,#0f2d17);
+  color:white;
+}
+
+.subscriptionTitle{
+  font-size:12px;
+  opacity:.7;
+}
+
+.subscriptionPlan{
+  font-size:24px;
+  font-weight:700;
+  margin:6px 0;
+}
+
+.subscriptionText{
+  font-size:13px;
+  opacity:.8;
+}
+
+.upgradeButton{
+  margin-top:12px;
+  background:#2dff77;
+  border:none;
+  padding:10px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* =========================
+MOBILE RESPONSIVE
+========================= */
+
+@media (max-width:768px){
+
+  .dashboardLayout{
+    grid-template-columns:1fr;
+  }
+
+  .dashboardGrid{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .leftColumn,
+  .rightColumn{
+    height:auto;
+  }
+
+  .dashboardMain{
+    padding:20px 16px;
+  }
+
+  .headerWrapper{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .headerActions{
+    width:100%;
+    justify-content:flex-end;
+  }
+
+  .mobileMenuToggle{
+    display:block;
+    left: 0px;
+    top: 0px;
+  }
+
+  /* Sidebar Slide Animation Fix */
+  .sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:95vh;
+    width:240px;
+    z-index:1100;
+    transform:translateX(-100%);
+    transition:transform .3s ease;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  /* Service Cards Responsive */
+  .serviceRowCard{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .serviceTop{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .statusGroup{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+}
+
+@media (max-width:360px){
+
+  .headerInfo h2{
+    font-size:18px;
+  }
+
+  .headerInfo p{
+    font-size:11px;
+  }
+
+  .profileAvatar{
+    width:48px;
+    height:48px;
+  }
+
+}
